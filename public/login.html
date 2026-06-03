@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Aura Games — Entrar ou Registrar</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/config.js"></script>
+    <style>
+        /* Animation Keyframe */
+        @keyframes fadeSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+                filter: blur(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0px);
+            }
+        }
+        /* Border gradient shared style */
+        .border-gradient {
+            position: relative;
+        }
+        .border-gradient::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            background: linear-gradient(225deg, rgba(255, 255, 255, 0.0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.0) 100%);
+            pointer-events: none;
+        }
+        html, body {
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            height: auto !important;
+            min-height: 100vh !important;
+        }
+        .tab-btn.active {
+            color: #ffffff;
+            border-bottom: 2px solid #8b5cf6; /* Violet */
+        }
+        .form-section {
+            display: none;
+        }
+        .form-section.active {
+            display: block;
+            animation: fadeSlideIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-neutral-950 text-white antialiased flex flex-col justify-between" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;">
+    
+    <!-- Background grid & glow -->
+    <div class="fixed inset-0 -z-10 bg-neutral-950">
+        <div class="absolute inset-0 opacity-[0.03]">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern height="64" id="grid" patternunits="userSpaceOnUse" width="64">
+                        <path d="M64 0H0v64" fill="none" stroke="white" stroke-width="0.5"></path>
+                    </pattern>
+                </defs>
+                <rect fill="url(#grid)" height="100%" width="100%"></rect>
+            </svg>
+        </div>
+        <!-- Ambient Glow -->
+        <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[450px] w-[450px] rounded-full bg-violet-600/10 blur-[120px]"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="relative z-10">
+        <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+            <a class="flex items-center gap-3" href="/index.html">
+                <span class="inline-flex items-center justify-center bg-white/10 w-9 h-9 rounded-full backdrop-blur border-gradient" style="border-radius: 9999px;">
+                    <svg aria-hidden="true" data-height="16" data-icon="solar:gamepad-bold-duotone" data-width="16" height="16" role="img" style="color: rgb(255, 255, 255);" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2s10 4.477 10 10" fill="currentColor" opacity="0.3"></path>
+                        <path d="M7 11h2v-2a1 1 0 1 1 2 0v2h2a1 1 0 1 1 0 2h-2v2a1 1 0 1 1-2 0v-2H7a1 1 0 1 1 0-2" fill="currentColor"></path>
+                        <circle cx="16" cy="10" r="1.5" fill="currentColor"></circle>
+                        <circle cx="14" cy="13" r="1.5" fill="currentColor"></circle>
+                    </svg>
+                </span>
+                <span class="text-lg font-semibold tracking-tight">FPSELLECTION</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <a class="inline-flex items-center gap-2 rounded-full border-gradient bg-white/5 backdrop-blur-xl px-4 py-2 text-sm font-medium text-white/90 hover:text-white transition-all hover:-translate-y-0.5" href="ps5.html" style="border-radius: 9999px;">
+                    Voltar para Loja
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-12">
+        <div class="w-full max-w-md rounded-3xl border-gradient bg-white/5 backdrop-blur-xl p-8 shadow-2xl" style="border-radius: 24px;">
+            <!-- Tabs Header -->
+            <div class="flex border-b border-white/10 mb-8">
+                <button id="tab-login" class="tab-btn active w-1/2 pb-3 text-sm font-semibold text-neutral-400 hover:text-white transition-colors">
+                    Entrar
+                </button>
+                <button id="tab-register" class="tab-btn w-1/2 pb-3 text-sm font-semibold text-neutral-400 hover:text-white transition-colors">
+                    Criar Conta
+                </button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <section id="login-section" class="form-section active">
+                <h2 class="text-2xl font-bold tracking-tight text-white mb-2">Bem-vindo de volta!</h2>
+                <p class="text-xs text-neutral-400 mb-6">Entre com suas credenciais para gerenciar suas compras. (Área de Teste de Caixa Preta/SQLi)</p>
+                
+                <form id="form-login" class="space-y-4">
+                    <div>
+                        <label for="login-email" class="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1.5">E-mail</label>
+                        <!-- type="text" para permitir digitar payloads de SQL Injection livremente sem bloqueio de validação de email do HTML5 -->
+                        <input type="text" id="login-email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500 transition-colors" placeholder="seuemail@exemplo.com" />
+                    </div>
+                    <div>
+                        <label for="login-senha" class="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1.5">Senha</label>
+                        <input type="password" id="login-senha" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500 transition-colors" placeholder="••••••••" />
+                    </div>
+                    <button type="submit" class="w-full inline-flex items-center justify-center rounded-xl bg-white text-neutral-900 py-3 text-sm font-semibold hover:bg-neutral-200 transition-all shadow-lg" style="border-radius: 12px;">
+                        Entrar na Conta
+                    </button>
+                </form>
+
+                <!-- Área de informações do Laboratório de Testes de Vulnerabilidade -->
+                <div id="test-info-box" class="mt-6 p-4 rounded-xl bg-neutral-900/80 border border-violet-500/20 text-xs hidden space-y-3">
+                    <div>
+                        <span class="font-bold text-violet-400 block mb-1">🔍 SQL Executado no Servidor:</span>
+                        <code id="debug-sql" class="block bg-black/60 p-2 rounded text-red-300 break-all select-all font-mono"></code>
+                    </div>
+                    <div>
+                        <span class="font-bold text-violet-400 block mb-1">🔑 Dados Retornados (Informações Sensíveis):</span>
+                        <pre id="debug-data" class="bg-black/60 p-2 rounded text-green-300 overflow-x-auto select-all font-mono whitespace-pre-wrap break-all"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REGISTER FORM -->
+            <section id="register-section" class="form-section">
+                <h2 class="text-2xl font-bold tracking-tight text-white mb-2">Crie sua conta</h2>
+                <p class="text-xs text-neutral-400 mb-6">Junte-se à FPSELLECTION e aproveite as melhores ofertas.</p>
+                
+                <form id="form-register" class="space-y-4">
+                    <div>
+                        <label for="register-name" class="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1.5">Nome Completo</label>
+                        <input type="text" id="register-name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500 transition-colors" placeholder="Seu Nome" />
+                    </div>
+                    <div>
+                        <label for="register-email" class="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1.5">E-mail</label>
+                        <input type="email" id="register-email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500 transition-colors" placeholder="seuemail@exemplo.com" />
+                    </div>
+                    <div>
+                        <label for="register-senha" class="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1.5">Senha (mínimo 6 caracteres)</label>
+                        <input type="password" id="register-senha" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500 transition-colors" placeholder="••••••••" />
+                    </div>
+                    <div>
+                        <label for="register-confirm-senha" class="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1.5">Confirmar Senha</label>
+                        <input type="password" id="register-confirm-senha" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500 transition-colors" placeholder="••••••••" />
+                    </div>
+                    <button type="submit" class="w-full inline-flex items-center justify-center rounded-xl bg-white text-neutral-900 py-3 text-sm font-semibold hover:bg-neutral-200 transition-all shadow-lg" style="border-radius: 12px;">
+                        Criar Conta
+                    </button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mb-8 mt-auto">
+        <div class="rounded-3xl border-gradient p-6 backdrop-blur text-center" style="background:linear-gradient(225deg,rgba(255,255,255,0.0) 0%,rgba(255,255,255,0.05) 50%,rgba(255,255,255,0.0) 100%); border-radius: 24px;">
+            <p class="text-xs text-neutral-400">© 2026 Aura Games Store. Todos os direitos reservados. Conexão criptografada SSL.</p>
+        </div>
+    </footer>
+
+    <!-- JS Scripts -->
+    <script src="js/auth.js"></script>
+    <script>
+
+const loginTab = document.getElementById('tab-login');
+const registerTab = document.getElementById('tab-register');
+
+const loginSection = document.getElementById('login-section');
+const registerSection = document.getElementById('register-section');
+
+loginTab.addEventListener('click', () => {
+
+    loginTab.classList.add('active');
+    registerTab.classList.remove('active');
+
+    loginSection.classList.add('active');
+    registerSection.classList.remove('active');
+
+});
+
+registerTab.addEventListener('click', () => {
+
+    registerTab.classList.add('active');
+    loginTab.classList.remove('active');
+
+    registerSection.classList.add('active');
+    loginSection.classList.remove('active');
+
+});
+
+</script>
+</body>
+</html>

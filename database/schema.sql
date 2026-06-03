@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS loja_consoles; 
+
+USE loja_consoles; 
+
+CREATE TABLE IF NOT EXISTS usuarios (
+     id INT AUTO_INCREMENT PRIMARY KEY, 
+     nome VARCHAR(255), 
+     email VARCHAR(255) UNIQUE,
+     senha VARCHAR(255),
+     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP );

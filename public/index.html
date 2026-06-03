@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Aura Games — Portal de Entrada</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Animation Keyframe */
+        @keyframes fadeSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+                filter: blur(8px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0px);
+            }
+        }
+
+        /* Border gradient shared style */
+        .border-gradient {
+            position: relative;
+        }
+
+        .border-gradient::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            background: linear-gradient(225deg, rgba(255, 255, 255, 0.0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.0) 100%);
+            pointer-events: none;
+        }
+
+        html,
+        body {
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            height: auto !important;
+            min-height: 100vh !important;
+        }
+    </style>
+    <script>
+        /* Animation on Scroll */
+        (function () {
+            const style = document.createElement("style");
+            style.textContent = `
+        .animate-on-scroll { animation-play-state: paused !important; }
+        .animate-on-scroll.animate { animation-play-state: running !important; }
+        `;
+            document.head.appendChild(style);
+            const once = true;
+            if (!window.__inViewIO) {
+                window.__inViewIO = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("animate");
+                            if (once) window.__inViewIO.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
+            }
+            window.initInViewAnimations = function (selector = ".animate-on-scroll") {
+                document.querySelectorAll(selector).forEach((el) => {
+                    window.__inViewIO.observe(el);
+                });
+            };
+            document.addEventListener("DOMContentLoaded", () => initInViewAnimations());
+        })();
+    </script>
+</head>
+
+<body class="min-h-screen bg-neutral-950 text-white antialiased"
+    style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;">
+
+    <!-- Background glow/grid -->
+    <div class="fixed inset-0 -z-10 bg-neutral-950">
+        <div class="absolute inset-0 opacity-[0.03]">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern height="64" id="grid" patternunits="userSpaceOnUse" width="64">
+                        <path d="M64 0H0v64" fill="none" stroke="white" stroke-width="0.5"></path>
+                    </pattern>
+                </defs>
+                <rect fill="url(#grid)" height="100%" width="100%"></rect>
+            </svg>
+        </div>
+        <!-- Center ambient purple glow -->
+        <div
+            class="pointer-events-none absolute left-1/2 top-1/3 -translate-x-1/2 h-[500px] w-[500px] rounded-full bg-violet-600/10 blur-[120px]">
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="relative z-10 [animation:fadeSlideIn_0.8s_ease-out_0s_both] animate-on-scroll">
+        <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+            <a class="flex items-center gap-3" href="#">
+                <span
+                    class="inline-flex items-center justify-center bg-white/10 w-9 h-9 rounded-full backdrop-blur border-gradient"
+                    style="border-radius: 9999px;">
+                    <svg aria-hidden="true" data-height="16" data-icon="solar:gamepad-bold-duotone" data-width="16"
+                        height="16" role="img" style="color: rgb(255, 255, 255);" viewbox="0 0 24 24" width="16"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2s10 4.477 10 10"
+                            fill="currentColor" opacity="0.3"></path>
+                        <path d="M7 11h2v-2a1 1 0 1 1 2 0v2h2a1 1 0 1 1 0 2h-2v2a1 1 0 1 1-2 0v-2H7a1 1 0 1 1 0-2"
+                            fill="currentColor"></path>
+                        <circle cx="16" cy="10" r="1.5" fill="currentColor"></circle>
+                        <circle cx="14" cy="13" r="1.5" fill="currentColor"></circle>
+                    </svg>
+                </span>
+                <span class="text-lg font-semibold tracking-tight">AURAGAMES</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <div id="auth-header-container"></div>
+                <a class="inline-flex items-center gap-2 rounded-full border-gradient bg-white/5 backdrop-blur-xl px-5 py-2.5 text-sm font-medium text-white hover:bg-white hover:text-neutral-900 transition-all hover:-translate-y-0.5"
+                    href="C:/Users/Emanoel/Downloads/laboratorio-teste/public/login.html" style="border-radius: 9999px;">
+                    Entrar na Loja
+                    <svg aria-hidden="true" class="" data-height="16" data-icon="solar:arrow-right-linear"
+                        data-width="16" height="16" role="img" viewbox="0 0 24 24" width="16"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 12h16m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor" stroke-linecap="round"
+                            stroke-linejoin="round" stroke-width="1.5"></path>
+                    </svg>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-16 text-center">
+            <!-- Pill -->
+            <div class="mx-auto w-fit mb-6 [animation:fadeSlideIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                <div class="inline-flex items-center gap-2 rounded-full border-gradient bg-white/5 px-3 py-1.5 text-xs text-neutral-300"
+                    style="border-radius: 9999px;">
+                    <span
+                        class="inline-flex items-center justify-center rounded-full bg-violet-500/20 text-violet-300 px-2 py-0.5"></span>
+                <span class="font-medium">AURAGAMES, sua loja de video games favorita!!</span>
+                </div>
+            </div>
+
+            <div class="[animation:fadeSlideIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+                <h1 class="mx-auto max-w-4xl text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tighter">
+                    Sua nova experiência no <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-emerald-400 to-red-400">Universo
+                        Gamer</span>
+                </h1>
+                <p class="mx-auto mt-5 max-w-2xl text-base sm:text-lg text-neutral-400">
+                    Explore os consoles mais potentes do mercado, acessórios premium e as melhores ofertas. PlayStation,
+                    Xbox e Nintendo em um único portal redesenhado com alta performance visual.
+                </p>
+                <div class="flex gap-4 mt-8 items-center justify-center">
+                    <a class="inline-flex items-center gap-2 rounded-full bg-white text-neutral-900 px-7 py-3.5 text-sm font-semibold shadow-md hover:-translate-y-0.5 transition-all"
+                        href="/public/login.html" style="border-radius: 9999px;">
+                        Ver Destaques
+                    </a>
+                    <a class="inline-flex items-center gap-2 border-gradient hover:text-white transition-all hover:-translate-y-0.5 text-sm font-medium text-white/80 bg-white/5 rounded-full px-6 py-3.5 backdrop-blur-xl"
+                        href="#consoles" style="border-radius: 9999px">
+                        Explorar Consoles
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Grid Section -->
+        <section id="consoles" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 border-t border-white/10">
+            <div class="mb-12 [animation:fadeSlideIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                <h2 class="text-3xl font-semibold tracking-tighter">Nossas Plataformas</h2>
+                <p class="text-neutral-400 text-sm sm:text-base mt-2">Escolha seu ecossistema gamer favorito e confira
+                    os consoles em destaque.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                <!-- PlayStation (col-span-12 ou 6) -->
+                <div class="md:col-span-6 rounded-3xl border-gradient bg-gradient-to-br from-blue-900/10 via-blue-900/5 to-blue-500/10 p-6 flex flex-col justify-between h-[360px] relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300"
+                    style="border-radius: 24px;">
+                    <!-- Blue glow background -->
+                    <div
+                        class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue-500/20 blur-3xl group-hover:bg-blue-500/30 transition-all duration-300">
+                    </div>
+                    <div>
+                        <span
+                            class="inline-flex items-center rounded-full bg-blue-400/15 text-blue-300 px-3 py-1 text-xs font-medium border-gradient"
+                            style="border-radius: 9999px;">PlayStation</span>
+                        <h3 class="text-2xl sm:text-3xl text-white tracking-tighter mt-4 font-semibold">PlayStation 5
+                        </h3>
+                        <p class="text-neutral-400 text-sm mt-2 max-w-[280px]">Experimente o carregamento ultrarrápido
+                            com o SSD e uma imersão profunda com o DualSense.</p>
+                    </div>
+                    <div class="z-10 mt-6">
+                        <a class="inline-flex items-center gap-2 rounded-full bg-white text-neutral-900 px-5 py-2.5 text-xs font-semibold hover:bg-neutral-200 transition-colors"
+                            href="/public/login.html" style="border-radius: 9999px;">
+                            Ir para PlayStation
+                            <svg aria-hidden="true" data-height="12" data-icon="solar:arrow-right-linear"
+                                data-width="12" height="12" role="img" viewbox="0 0 24 24" width="12"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 12h16m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor"
+                                    stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Xbox (col-span-12 ou 6) -->
+                <div class="md:col-span-6 rounded-3xl border-gradient bg-gradient-to-br from-emerald-900/10 via-emerald-900/5 to-emerald-500/10 p-6 flex flex-col justify-between h-[360px] relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300"
+                    style="border-radius: 24px;">
+                    <!-- Green glow background -->
+                    <div
+                        class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-emerald-500/20 blur-3xl group-hover:bg-emerald-500/30 transition-all duration-300">
+                    </div>
+                    <div>
+                        <span
+                            class="inline-flex items-center rounded-full bg-emerald-400/15 text-emerald-300 px-3 py-1 text-xs font-medium border-gradient"
+                            style="border-radius: 9999px;">Xbox</span>
+                        <h3 class="text-2xl sm:text-3xl text-white tracking-tighter mt-4 font-semibold">Xbox Series X|S
+                        </h3>
+                        <p class="text-neutral-400 text-sm mt-2 max-w-[280px]">O Xbox mais rápido e poderoso de todos os
+                            tempos. Curta milhares de jogos de quatro gerações.</p>
+                    </div>
+                    <div class="z-10 mt-6">
+                        <a class="inline-flex items-center gap-2 rounded-full bg-white text-neutral-900 px-5 py-2.5 text-xs font-semibold hover:bg-neutral-200 transition-colors"
+                            href="/public/login.html" style="border-radius: 9999px;">
+                            Ir para Xbox
+                            <svg aria-hidden="true" data-height="12" data-icon="solar:arrow-right-linear"
+                                data-width="12" height="12" role="img" viewbox="0 0 24 24" width="12"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 12h16m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor"
+                                    stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Nintendo (col-span-12) -->
+                <div class="md:col-span-12 rounded-3xl border-gradient bg-gradient-to-br from-red-900/10 via-red-900/5 to-red-500/10 p-6 sm:p-8 flex flex-col sm:flex-row justify-between sm:items-center h-auto sm:h-[220px] relative overflow-hidden group hover:scale-[1.01] transition-transform duration-300"
+                    style="border-radius: 24px;">
+                    <!-- Red glow background -->
+                    <div
+                        class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-red-500/20 blur-3xl group-hover:bg-red-500/30 transition-all duration-300">
+                    </div>
+                    <div class="max-w-md">
+                        <span
+                            class="inline-flex items-center rounded-full bg-red-400/15 text-red-300 px-3 py-1 text-xs font-medium border-gradient"
+                            style="border-radius: 9999px;">Nintendo</span>
+                        <h3 class="text-2xl sm:text-3xl text-white tracking-tighter mt-4 font-semibold">Nintendo Switch
+                        </h3>
+                        <p class="text-neutral-400 text-sm mt-2">Jogue em casa na TV ou leve com você no modo portátil.
+                            A diversão está onde você estiver.</p>
+                    </div>
+                    <div class="z-10 mt-6 sm:mt-0">
+                        <a class="inline-flex items-center gap-2 rounded-full bg-white text-neutral-900 px-6 py-3 text-sm font-semibold hover:bg-neutral-200 transition-colors"
+                            href="/public/login.html" style="border-radius: 9999px;">
+                            Ir para Nintendo
+                            <svg aria-hidden="true" data-height="14" data-icon="solar:arrow-right-linear"
+                                data-width="14" height="14" role="img" viewbox="0 0 24 24" width="14"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 12h16m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor"
+                                    stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats overview -->
+        <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 border-gradient text-center"
+                    style="border-radius: 16px;">
+                    <p class="text-4xl font-semibold tracking-tighter text-blue-400">100%</p>
+                    <p class="text-sm text-neutral-400 mt-1">Garantia e Originalidade</p>
+                </div>
+                <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 border-gradient text-center"
+                    style="border-radius: 16px;">
+                    <p class="text-4xl font-semibold tracking-tighter text-emerald-400">Rápido</p>
+                    <p class="text-sm text-neutral-400 mt-1">Envio e Entrega Segura</p>
+                </div>
+                <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 border-gradient text-center"
+                    style="border-radius: 16px;">
+                    <p class="text-4xl font-semibold tracking-tighter text-red-400">Suporte</p>
+                    <p class="text-sm text-neutral-400 mt-1">Atendimento 24/7 Gamer</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-16 mb-16">
+            <div class="rounded-3xl border-gradient p-8 sm:p-12 backdrop-blur text-center"
+                style="background:linear-gradient(225deg,rgba(255,255,255,0.0) 0%,rgba(255,255,255,0.05) 50%,rgba(255,255,255,0.0) 100%); border-radius: 24px;">
+                <p class="text-sm text-neutral-400">© 2026 Aura Games Store. Desenvolvido com o Fluxora Design System.
+                </p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="/public/js/auth.js"></script>
+
+</body>
+
+</html>

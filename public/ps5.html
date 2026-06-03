@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Aura Games — PlayStation</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="assets/css2_2832c0ff631d.css" rel="stylesheet"/>
+    <script src="assets/resource_3fa48481346f.js"></script>
+    <script src="assets/iconify_654a1ef798a3.js"></script>
+    <script src="js/config.js"></script>
+    <style>
+        /* Animation Keyframe */
+        @keyframes fadeSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0px);
+            }
+        }
+        /* Border gradient shared style */
+        .border-gradient {
+            position: relative;
+        }
+        .border-gradient::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            background: linear-gradient(225deg, rgba(255, 255, 255, 0.0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.0) 100%);
+            pointer-events: none;
+        }
+        html, body {
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            height: auto !important;
+            min-height: 100vh !important;
+        }
+    </style>
+    <script>
+    /* Animation on Scroll */
+    (function () {
+        const style = document.createElement("style");
+        style.textContent = `
+        .animate-on-scroll { animation-play-state: paused !important; }
+        .animate-on-scroll.animate { animation-play-state: running !important; }
+        `;
+        document.head.appendChild(style);
+        const once = true;
+        if (!window.__inViewIO) {
+            window.__inViewIO = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("animate");
+                        if (once) window.__inViewIO.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
+        }
+        window.initInViewAnimations = function (selector = ".animate-on-scroll") {
+            document.querySelectorAll(selector).forEach((el) => {
+                window.__inViewIO.observe(el);
+            });
+        };
+        document.addEventListener("DOMContentLoaded", () => initInViewAnimations());
+    })();
+    </script>
+</head>
+<body class="min-h-screen bg-neutral-950 text-white antialiased" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;">
+    
+    <!-- Background grid -->
+    <div class="fixed inset-0 -z-10 bg-neutral-950">
+        <div class="absolute inset-0 opacity-[0.03]">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern height="64" id="grid" patternunits="userSpaceOnUse" width="64">
+                        <path d="M64 0H0v64" fill="none" stroke="white" stroke-width="0.5"></path>
+                    </pattern>
+                </defs>
+                <rect fill="url(#grid)" height="100%" width="100%"></rect>
+            </svg>
+        </div>
+        <!-- Ambient Blue Glow -->
+        <div class="pointer-events-none absolute left-1/4 top-1/4 h-[400px] w-[400px] rounded-full bg-blue-500/10 blur-[100px]"></div>
+        <div class="pointer-events-none absolute right-1/4 bottom-1/4 h-[350px] w-[350px] rounded-full bg-indigo-500/5 blur-[90px]"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="relative z-10 [animation:fadeSlideIn_0.8s_ease-out_0s_both] animate-on-scroll">
+        <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+            <a class="flex items-center gap-3" href="../../index.html">
+                <span
+                    class="inline-flex items-center justify-center bg-white/10 w-9 h-9 rounded-full backdrop-blur border-gradient"
+                    style="border-radius: 9999px;">
+                    <svg aria-hidden="true" data-height="16" data-icon="solar:gamepad-bold-duotone" data-width="16"
+                        height="16" role="img" style="color: rgb(255, 255, 255);" viewbox="0 0 24 24" width="16"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2s10 4.477 10 10"
+                            fill="currentColor" opacity="0.3"></path>
+                        <path d="M7 11h2v-2a1 1 0 1 1 2 0v2h2a1 1 0 1 1 0 2h-2v2a1 1 0 1 1-2 0v-2H7a1 1 0 1 1 0-2"
+                            fill="currentColor"></path>
+                        <circle cx="16" cy="10" r="1.5" fill="currentColor"></circle>
+                        <circle cx="14" cy="13" r="1.5" fill="currentColor"></circle>
+                    </svg>
+                </span>
+                <span class="text-lg font-semibold tracking-tight">AURA GAMES</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm text-neutral-300">
+                <a class="text-white hover:text-white transition-colors font-medium border-b-2 border-blue-500 pb-1" href="ps5.html">PlayStation</a>
+                <a class="hover:text-white transition-colors font-medium pb-1" href="xbox.html">Xbox</a>
+                <a class="hover:text-white transition-colors font-medium pb-1" href="nintendo.html">Nintendo</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <div id="auth-header-container"></div>
+                <a class="inline-flex items-center gap-2 rounded-full border-gradient bg-white/5 backdrop-blur-xl px-4 py-2 text-sm font-medium text-white/90 hover:text-white transition-all hover:-translate-y-0.5" href="carrinho.html" style="border-radius: 9999px;">
+                    <span class="iconify" data-icon="solar:cart-large-2-bold-duotone"></span>
+                    Carrinho
+                    <span class="inline-flex items-center justify-center bg-blue-500 text-white text-[11px] font-bold w-5 h-5 rounded-full" id="quantidade-carrinho">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="relative z-10">
+        <!-- Hero Title -->
+        <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 pb-10 text-center">
+            <div class="mx-auto w-fit mb-4 [animation:fadeSlideIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                <span class="inline-flex items-center rounded-full bg-blue-400/15 text-blue-300 px-3 py-1.5 text-xs font-medium border-gradient" style="border-radius: 9999px;">PlayStation Ecosystem</span>
+            </div>
+            <div class="[animation:fadeSlideIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl tracking-tighter">DESTAQUES PLAYSTATION</h1>
+                <p class="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-neutral-400">
+                    O poder do ray tracing, SSD de velocidade ultra-alta e uma imersão de tirar o fôlego. Veja nossa seleção exclusiva.
+                </p>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Product Card 1 -->
+                <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-5 border-gradient flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 group" style="border-radius: 16px;">
+                    <div>
+                        <div class="relative overflow-hidden rounded-xl bg-black/40 border border-white/5 flex items-center justify-center h-52 mb-4">
+                            <img class="max-h-44 object-contain transition-transform duration-300 group-hover:scale-105" src="img/ps5fat.webp" alt="PlayStation 5 FAT" loading="lazy" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-blue-900/10 to-transparent pointer-events-none"></div>
+                        </div>
+                        <span class="text-[11px] text-blue-400 font-mono tracking-wider uppercase font-semibold">Console</span>
+                        <h3 class="text-lg font-semibold tracking-tight text-white mt-1 leading-snug">PlayStation 5 FAT</h3>
+                        <p class="text-xs text-neutral-400 mt-2">O design clássico do console de nova geração da Sony com leitor de disco e alto desempenho.</p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-neutral-500 uppercase tracking-wider">A partir de</span>
+                            <span class="text-xl font-bold text-white tracking-tight">R$ 3.099,90</span>
+                        </div>
+                        <button class="botao-adicionar inline-flex items-center gap-2 rounded-full border-gradient hover:text-neutral-900 transition-all hover:bg-white text-xs font-semibold text-white/90 bg-white/5 py-2.5 px-4 backdrop-blur-xl" data-id="1" data-nome="PlayStation 5 FAT" data-preco="3099.90" style="border-radius: 9999px">
+                            ADICIONAR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-5 border-gradient flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 group" style="border-radius: 16px;">
+                    <div>
+                        <div class="relative overflow-hidden rounded-xl bg-black/40 border border-white/5 flex items-center justify-center h-52 mb-4">
+                            <img class="max-h-44 object-contain transition-transform duration-300 group-hover:scale-105" src="img/ps5slim.webp" alt="PlayStation 5 Slim" loading="lazy" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-blue-900/10 to-transparent pointer-events-none"></div>
+                        </div>
+                        <span class="text-[11px] text-blue-400 font-mono tracking-wider uppercase font-semibold">Console</span>
+                        <h3 class="text-lg font-semibold tracking-tight text-white mt-1 leading-snug">PlayStation 5 Slim</h3>
+                        <p class="text-xs text-neutral-400 mt-2">Mais fino, mais leve e com 1TB de armazenamento em SSD de alta velocidade.</p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-neutral-500 uppercase tracking-wider">A partir de</span>
+                            <span class="text-xl font-bold text-white tracking-tight">R$ 3.690,90</span>
+                        </div>
+                        <button class="botao-adicionar inline-flex items-center gap-2 rounded-full border-gradient hover:text-neutral-900 transition-all hover:bg-white text-xs font-semibold text-white/90 bg-white/5 py-2.5 px-4 backdrop-blur-xl" data-id="2" data-nome="PlayStation 5 Slim" data-preco="3690.90" style="border-radius: 9999px">
+                            ADICIONAR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-5 border-gradient flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 group" style="border-radius: 16px;">
+                    <div>
+                        <div class="relative overflow-hidden rounded-xl bg-black/40 border border-white/5 flex items-center justify-center h-52 mb-4">
+                            <img class="max-h-44 object-contain transition-transform duration-300 group-hover:scale-105" src="img/ps5pro.jpg" alt="PlayStation 5 PRO" loading="lazy" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-blue-900/10 to-transparent pointer-events-none"></div>
+                        </div>
+                        <span class="text-[11px] text-blue-400 font-mono tracking-wider uppercase font-semibold">Console</span>
+                        <h3 class="text-lg font-semibold tracking-tight text-white mt-1 leading-snug">PlayStation 5 PRO</h3>
+                        <p class="text-xs text-neutral-400 mt-2">O ápice do poder gamer. Resolução otimizada por IA (PSSR) e taxas de quadros incomparáveis.</p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-neutral-500 uppercase tracking-wider">A partir de</span>
+                            <span class="text-xl font-bold text-white tracking-tight">R$ 6.999,90</span>
+                        </div>
+                        <button class="botao-adicionar inline-flex items-center gap-2 rounded-full border-gradient hover:text-neutral-900 transition-all hover:bg-white text-xs font-semibold text-white/90 bg-white/5 py-2.5 px-4 backdrop-blur-xl" data-id="3" data-nome="PlayStation 5 PRO" data-preco="6999.90" style="border-radius: 9999px">
+                            ADICIONAR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-5 border-gradient flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 group" style="border-radius: 16px;">
+                    <div>
+                        <div class="relative overflow-hidden rounded-xl bg-black/40 border border-white/5 flex items-center justify-center h-52 mb-4">
+                            <img class="max-h-44 object-contain transition-transform duration-300 group-hover:scale-105" src="img/controleps5rosa.jpg" alt="Controle PS5 Cosmic Red" loading="lazy" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-blue-900/10 to-transparent pointer-events-none"></div>
+                        </div>
+                        <span class="text-[11px] text-blue-400 font-mono tracking-wider uppercase font-semibold">Acessório</span>
+                        <h3 class="text-lg font-semibold tracking-tight text-white mt-1 leading-snug">Controle PS5 Cosmic Red</h3>
+                        <p class="text-xs text-neutral-400 mt-2">Gatilhos adaptáveis e resposta tátil com uma cor marcante inspirada no cosmos.</p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-neutral-500 uppercase tracking-wider">A partir de</span>
+                            <span class="text-xl font-bold text-white tracking-tight">R$ 371,07</span>
+                        </div>
+                        <button class="botao-adicionar inline-flex items-center gap-2 rounded-full border-gradient hover:text-neutral-900 transition-all hover:bg-white text-xs font-semibold text-white/90 bg-white/5 py-2.5 px-4 backdrop-blur-xl" data-id="4" data-nome="Controle PS5 Cosmic Red" data-preco="371.07" style="border-radius: 9999px">
+                            ADICIONAR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 5 -->
+                <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-5 border-gradient flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 group" style="border-radius: 16px;">
+                    <div>
+                        <div class="relative overflow-hidden rounded-xl bg-black/40 border border-white/5 flex items-center justify-center h-52 mb-4">
+                            <img class="max-h-44 object-contain transition-transform duration-300 group-hover:scale-105" src="img/psvr2.jpg" alt="PlayStation VR2" loading="lazy" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-blue-900/10 to-transparent pointer-events-none"></div>
+                        </div>
+                        <span class="text-[11px] text-blue-400 font-mono tracking-wider uppercase font-semibold">Acessório VR</span>
+                        <h3 class="text-lg font-semibold tracking-tight text-white mt-1 leading-snug">PlayStation VR2</h3>
+                        <p class="text-xs text-neutral-400 mt-2">Realidade virtual de última geração com imagens OLED 4K HDR e rastreamento ocular inteligente.</p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-neutral-500 uppercase tracking-wider">A partir de</span>
+                            <span class="text-xl font-bold text-white tracking-tight">R$ 4.599,90</span>
+                        </div>
+                        <button class="botao-adicionar inline-flex items-center gap-2 rounded-full border-gradient hover:text-neutral-900 transition-all hover:bg-white text-xs font-semibold text-white/90 bg-white/5 py-2.5 px-4 backdrop-blur-xl" data-id="5" data-nome="PlayStation VR2" data-preco="4599.90" style="border-radius: 9999px">
+                            ADICIONAR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 6 -->
+                <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-5 border-gradient flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 group" style="border-radius: 16px;">
+                    <div>
+                        <div class="relative overflow-hidden rounded-xl bg-black/40 border border-white/5 flex items-center justify-center h-52 mb-4">
+                            <img class="max-h-44 object-contain transition-transform duration-300 group-hover:scale-105" src="img/headset.webp" alt="Headset sem fio Pulse Elite 3D" loading="lazy" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-blue-900/10 to-transparent pointer-events-none"></div>
+                        </div>
+                        <span class="text-[11px] text-blue-400 font-mono tracking-wider uppercase font-semibold">Acessório Áudio</span>
+                        <h3 class="text-lg font-semibold tracking-tight text-white mt-1 leading-snug">Pulse Elite 3D Headset</h3>
+                        <p class="text-xs text-neutral-400 mt-2">Áudio 3D realista com alto-falantes planares magnéticos e microfone retrátil com IA.</p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-neutral-500 uppercase tracking-wider">A partir de</span>
+                            <span class="text-xl font-bold text-white tracking-tight">R$ 796,90</span>
+                        </div>
+                        <button class="botao-adicionar inline-flex items-center gap-2 rounded-full border-gradient hover:text-neutral-900 transition-all hover:bg-white text-xs font-semibold text-white/90 bg-white/5 py-2.5 px-4 backdrop-blur-xl" data-id="6" data-nome="Headset Pulse Elite 3D" data-preco="796.90" style="border-radius: 9999px">
+                            ADICIONAR
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-16 mb-16">
+        <div class="rounded-3xl border-gradient p-8 sm:p-12 backdrop-blur text-center" style="background:linear-gradient(225deg,rgba(255,255,255,0.0) 0%,rgba(255,255,255,0.05) 50%,rgba(255,255,255,0.0) 100%); border-radius: 24px;">
+            <p class="text-sm text-neutral-400">© 2026 Aura Games Store. Todos os direitos reservados. PlayStation é marca registrada da Sony Interactive Entertainment Inc.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
